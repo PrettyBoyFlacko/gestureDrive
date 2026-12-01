@@ -69,10 +69,7 @@ def get_commands():
             lm = hand_landmarks.landmark
             mp_drawing.draw_landmarks(frame, hand_landmarks, mp_hands.HAND_CONNECTIONS)
 
-            thumb_tip = np.array([lm[4].x, lm[4].y, lm[4].z])
-            thumb_mcp = np.array([lm[2].x, lm[2].y, lm[2].z])
-            thumb_dir = thumb_tip - thumb_mcp
-            thumb_dir /= np.linalg.norm(thumb_dir)
+            
 
             FINGERS = {
                 "index":  (5, 6, 7),
@@ -89,22 +86,29 @@ def get_commands():
                 dip = np.array([lm[dip_i].x, lm[dip_i].y, lm[dip_i].z])
                 angle = joint_angle(mcp, pip, dip)
                 bends_avg += angle
+
             bends_avg /= len(FINGERS)
 
-            thumb_threshold = 0.5
-            if abs(thumb_dir[1]) > thumb_threshold:
-                if thumb_dir[1] > 0:
+            xdir = lm[FINGERS["index"][0]].x - lm[FINGERS["pinky"][0]].x
+            ydir = lm[FINGERS["index"][0]].y - lm[FINGERS["pinky"][0]].y
+            magnitude = math.sqrt(xdir * xdir + ydir * ydir)
+            turn = ydir/magnitude
+            turn_threshold = 0.5
+
+            if abs(turn) > turn_threshold:
+                if turn > 0:
                     steering = "LEFT"
-                    inputs[1] = 1;
+                    inputs[1] = (1.0/(1-turn_threshold)) * (abs(turn) - turn_threshold);
                 else:
                     steering = "RIGHT"
-                    inputs[1] = -1;
+                    inputs[1] = -(1.0/(1-turn_threshold)) * (abs(turn) - turn_threshold);
+                inputs[1] = np.clip(inputs[1], -1.0, 1.0)
 
-            bend_threshold = 0.2
-            print(bends_avg)
+            bend_threshold = 0.15
             if bends_avg > bend_threshold:
                 command = "FORWARD"
-                inputs[0] = bends_avg
+                throttle = (bends_avg - bend_threshold) / (1 - bend_threshold)
+                inputs[0] = np.clip(throttle, 0.0, 1.0)
 
     # Display text
     cv2.putText(

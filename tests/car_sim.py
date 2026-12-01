@@ -16,10 +16,10 @@ clock = pygame.time.Clock()
 
 # Car settings
 CAR_WIDTH, CAR_HEIGHT = 50, 20
-MAX_SPEED = 2
+MAX_SPEED = 5
 ACCELERATION = 0.1
 FRICTION = 0.05
-TURN_SPEED = 0.5  # degrees per frame
+TURN_SPEED = 1  # degrees per frame
 
 # Colors
 WHITE = (255, 255, 255)
@@ -76,9 +76,9 @@ class Car:
         # Steering
         if self.speed != 0:
             if steer_input > 0:
-                self.angle += TURN_SPEED * (-1 if self.speed > 0 else 1)
+                self.angle += steer_input * TURN_SPEED * (-1 if self.speed > 0 else 1)
             if steer_input < 0:
-                self.angle -= TURN_SPEED * (-1 if self.speed > 0 else 1)
+                self.angle -= abs(steer_input) * TURN_SPEED * (-1 if self.speed > 0 else 1)
             # Add to path
             self.path.add_point(self.x, self.y)
 
