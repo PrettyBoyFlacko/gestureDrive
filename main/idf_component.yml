@@ -16,4 +16,4 @@ dependencies:
     path: ${IDF_PATH}/examples/common_components/protocol_examples_common
     rules:
     - if: target not in [linux]
-  espressif/arduino-esp32: ^3.3.12
+  espressif/arduino-esp32: ^4.0.0

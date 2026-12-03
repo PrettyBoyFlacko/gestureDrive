@@ -72,19 +72,20 @@ void wifi_init_softap(void)
     wifi_config_t wifi_config = {
         .ap = {
             .ssid = EXAMPLE_ESP_WIFI_SSID,
+            .password = EXAMPLE_ESP_WIFI_PASS,
             .ssid_len = strlen(EXAMPLE_ESP_WIFI_SSID),
             .channel = EXAMPLE_ESP_WIFI_CHANNEL,
-            .password = EXAMPLE_ESP_WIFI_PASS,
-            .max_connection = EXAMPLE_MAX_STA_CONN,
-#ifdef CONFIG_ESP_WIFI_SOFTAP_SAE_SUPPORT
             .authmode = WIFI_AUTH_WPA3_PSK,
+            .max_connection = EXAMPLE_MAX_STA_CONN,
+            .pmf_cfg = {
+                .required = true,
+            },
+#ifdef CONFIG_ESP_WIFI_SOFTAP_SAE_SUPPORT
             .sae_pwe_h2e = WPA3_SAE_PWE_BOTH,
 #else /* CONFIG_ESP_WIFI_SOFTAP_SAE_SUPPORT */
             .authmode = WIFI_AUTH_WPA2_PSK,
 #endif
-            .pmf_cfg = {
-                    .required = true,
-            },
+
 #ifdef CONFIG_ESP_WIFI_BSS_MAX_IDLE_SUPPORT
             .bss_max_idle_cfg = {
                 .period = WIFI_AP_DEFAULT_MAX_IDLE_PERIOD,
