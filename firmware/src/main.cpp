@@ -105,7 +105,7 @@ static void applyCommand(const String &cmd) {
   const bool hasRight = cmd.endsWith("RIGHT") || cmd == "RIGHT";
 
   if (hasReverse) forward = false;
-  const int drivePwm = hasForward ? PWM_FORWARD : PWM_REVERSE;
+  const int drivePwm = hasForward ? PWM_REVERSE : PWM_FORWARd;
   if (hasForward || hasReverse) {
     leftPwm = drivePwm;
     rightPwm = drivePwm;

@@ -203,9 +203,9 @@ def main() -> None:
                     cv2.circle(frame, (x, y), 12, (255, 255, 255), 3)
                     if armed:
                         if y < center_y - dead_y:
-                            speed = FORWARD
-                        elif y > center_y + dead_y:
                             speed = REVERSE
+                        elif y > center_y + dead_y:
+                            speed = FORWARD
                         else:
                             speed = STOP
                         if x <= center_x - dead_x:
