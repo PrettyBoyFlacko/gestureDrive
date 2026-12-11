@@ -48,11 +48,11 @@ static void wifi_event_handler(void* arg, esp_event_base_t event_base,
 {
     if (event_id == WIFI_EVENT_AP_STACONNECTED) {
         wifi_event_ap_staconnected_t* event = (wifi_event_ap_staconnected_t*) event_data;
-        ESP_LOGI(TAG, "station "MACSTR" join, AID=%d",
+        ESP_LOGI(TAG, "station " MACSTR " join, AID=%d",
                  MAC2STR(event->mac), event->aid);
     } else if (event_id == WIFI_EVENT_AP_STADISCONNECTED) {
         wifi_event_ap_stadisconnected_t* event = (wifi_event_ap_stadisconnected_t*) event_data;
-        ESP_LOGI(TAG, "station "MACSTR" leave, AID=%d",
+        ESP_LOGI(TAG, "station " MACSTR " leave, AID=%d",
                  MAC2STR(event->mac), event->aid);
 
         if (lastWasUdp && motorsEnabled) {
@@ -79,34 +79,16 @@ void wifi_init_softap(void)
                                                         NULL,
                                                         NULL));
 
-    wifi_config_t wifi_config = {
-        .ap = {
-            .ssid = EXAMPLE_ESP_WIFI_SSID,
-            .password = EXAMPLE_ESP_WIFI_PASS,
-            .ssid_len = strlen(EXAMPLE_ESP_WIFI_SSID),
-            .channel = EXAMPLE_ESP_WIFI_CHANNEL,
-            .authmode = WIFI_AUTH_WPA3_PSK,
-            .max_connection = EXAMPLE_MAX_STA_CONN,
-            .pmf_cfg = {
-                .required = true,
-            },
-#ifdef CONFIG_ESP_WIFI_SOFTAP_SAE_SUPPORT
-            .sae_pwe_h2e = WPA3_SAE_PWE_BOTH,
-#else /* CONFIG_ESP_WIFI_SOFTAP_SAE_SUPPORT */
-            .authmode = WIFI_AUTH_WPA2_PSK,
-#endif
+    wifi_config_t wifi_config{};
+    memmove(wifi_config.ap.ssid, CONFIG_ESP_WIFI_SSID, strlen(CONFIG_ESP_WIFI_SSID));
+    memmove(wifi_config.ap.password, CONFIG_ESP_WIFI_PASSWORD, strlen(CONFIG_ESP_WIFI_PASSWORD) + 1);
+    wifi_config.ap.ssid_len = strlen(EXAMPLE_ESP_WIFI_SSID);
+    wifi_config.ap.channel = CONFIG_ESP_WIFI_CHANNEL;
+    wifi_config.ap.authmode = WIFI_AUTH_WPA3_PSK;
+    wifi_config.ap.max_connection = CONFIG_ESP_MAX_STA_CONN;
 
-#ifdef CONFIG_ESP_WIFI_BSS_MAX_IDLE_SUPPORT
-            .bss_max_idle_cfg = {
-                .period = WIFI_AP_DEFAULT_MAX_IDLE_PERIOD,
-                .protected_keep_alive = 1,
-            },
-#endif
-            .gtk_rekey_interval = EXAMPLE_GTK_REKEY_INTERVAL,
-        },
-    };
-    if (strlen(EXAMPLE_ESP_WIFI_PASS) == 0 && wifi_config.ap.authmode != WIFI_AUTH_OWE) {
-        wifi_config.ap.authmode = WIFI_AUTH_OPEN;
+    if (strlen(EXAMPLE_ESP_WIFI_PASS) == 0) {
+        wifi_config.ap.authmode = WIFI_AUTH_WPA2_PSK;
     }
 
     ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_AP));

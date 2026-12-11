@@ -1,3 +1,5 @@
+#pragma once
+
 #include <Arduino.h>
 #include <ESP32Servo.h>
 #include <esp_arduino_version.h>
