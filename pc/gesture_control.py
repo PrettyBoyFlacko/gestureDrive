@@ -24,6 +24,7 @@ from protocol import (
     RIGHT,
     STOP,
 )
+from protocol import shorten_command
 from transport import HeartbeatSender, NullSink, SerialSink, UdpSink  # noqa: E402
 
 mp_hands = mp.solutions.hands
@@ -247,7 +248,7 @@ def main() -> None:
                 if not keyboard_mode and not two_hands:
                     raw_command = STOP
 
-                sender.update(raw_command)
+                sender.update(shorten_command(raw_command))
 
                 frames += 1
                 if now - fps_t >= 0.5:

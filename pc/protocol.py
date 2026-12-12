@@ -44,6 +44,19 @@ ALIASES = {
     "REVERSE_RIGHT": REVERSE_RIGHT,
 }
 
+SHORTHANDS = {
+    STOP: "S",
+    CENTER: "C",
+    FORWARD: "F",
+    REVERSE: "B",
+    LEFT: "L",
+    RIGHT: "R",
+    FORWARD_LEFT: "FL",
+    FORWARD_RIGHT: "FR",
+    REVERSE_LEFT: "BL",
+    REVERSE_RIGHT: "BR"
+}
+
 DEFAULT_ESP32_IP = "192.168.4.1"
 DEFAULT_UDP_PORT = 8888
 HEARTBEAT_HZ = 10
@@ -69,3 +82,6 @@ def normalize_command(raw: str) -> str | None:
     if token in COMMANDS:
         return token
     return ALIASES.get(token)
+
+def shorten_command(cmd: str):
+    return SHORTHANDS.get(cmd)
