@@ -8,7 +8,7 @@ and turning.
 
 ## Requirements
 These are to build an example car. You can a similar process to build any car.
-* **Python 3.9+**
+* **Python 3.9 to 3.14**
 * **esptool** (easiest) or **PlatformIO**
 * **3D Printer**
 * **All materials from BOM.csv**
@@ -29,8 +29,6 @@ There are different arguments for gesture_control.py.
 * **--udp**  Send commands over WiFi UDP Default ESP32 host 192.168.4.1
 * **--port** Specify port number. Default is 8888.
 * **--serial** Send commands over USB serial instead of UDP.
-
-If your Python version is above 3.14, activate the virtual environment in .venv
 
 ### Bin
 This release comes with a flash script that uses esptool. Simply run the script using Python. For PlatformIO follow their [Quick Start](https://docs.piolabs.com/get-started/quick-start) guide. 
