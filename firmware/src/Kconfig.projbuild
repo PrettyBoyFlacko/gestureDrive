@@ -8,7 +8,7 @@ menu "Example Configuration"
 
     config ESP_WIFI_PASSWORD
         string "WiFi Password"
-        default "1234"
+        default "GestureNet1"
         help
             WiFi password (WPA or WPA2) for the example to use.
     config ESP_WIFI_CHANNEL
@@ -61,7 +61,7 @@ menu "Example Configuration"
 
     config EXAMPLE_IPV4_ADDR
         string "IPV4 Address"
-        default "192.168.0.165"
+        default "192.168.4.1"
         depends on EXAMPLE_IPV4
         help
             IPV4 address to which the client example will send data.
@@ -76,7 +76,7 @@ menu "Example Configuration"
     config EXAMPLE_PORT
         int "Port"
         range 0 65535
-        default 3333
+        default 8888
         help
             The remote port to which the client example will send data.
 

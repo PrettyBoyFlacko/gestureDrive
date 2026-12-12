@@ -1,8 +1,8 @@
 #pragma once
 
 
-#define WIFI_SSID "GestureDrive"
-#define WIFI_PASSWORD "GestureDrive1"
+#define WIFI_SSID "GestureNet"
+#define WIFI_PASSWORD "GestureNet1"
 #define UDP_PORT 8888
 
 #define DRIVE_ACKERMANN 1

@@ -84,7 +84,6 @@ void wifi_init_softap(void)
     memmove(wifi_config.ap.password, CONFIG_ESP_WIFI_PASSWORD, strlen(CONFIG_ESP_WIFI_PASSWORD) + 1);
     wifi_config.ap.ssid_len = strlen(EXAMPLE_ESP_WIFI_SSID);
     wifi_config.ap.channel = CONFIG_ESP_WIFI_CHANNEL;
-    wifi_config.ap.authmode = WIFI_AUTH_WPA3_PSK;
     wifi_config.ap.max_connection = CONFIG_ESP_MAX_STA_CONN;
 
     if (strlen(EXAMPLE_ESP_WIFI_PASS) == 0) {

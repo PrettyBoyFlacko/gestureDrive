@@ -12,7 +12,6 @@ bool lastWasUdp = false;
 void setup(void)
 {  
     Serial.begin(SERIAL_BAUD);
-    while(!Serial);
     pinMode(PIN_IN1, OUTPUT);
     pinMode(PIN_IN2, OUTPUT);
     pinMode(PIN_IN3, OUTPUT);
@@ -28,16 +27,17 @@ void setup(void)
 
 void loop(void)
 {
-  while (Serial.available()) {
-    char c = Serial.read();
-    if (c == '\n' || c == '\r') {
-      if (serialBuf.length()) {
-        lastWasUdp = false;
-        applyLine(serialBuf);
-        serialBuf = "";
-      }
-    } else if (serialBuf.length() < 48) {
-      serialBuf += c;
-    }
-  } 
+    while (Serial.available()) {
+        char c = Serial.read();
+        if (c == '\n' || c == '\r') {
+        if (serialBuf.length()) {
+            lastWasUdp = false;
+            applyLine(serialBuf);
+            serialBuf = "";
+        }
+        } else if (serialBuf.length() < 48) {
+            serialBuf += c;
+        }
+    } 
+    delay(1);
 }
