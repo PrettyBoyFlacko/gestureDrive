@@ -1,8 +1,6 @@
 # Developer Documentation
 This for any additional information not found in the README. Intended for developers who are interested in building the firmware and running other scripts such as the ones in the test folder.
 
-**For code documentation see the source code itself**
-
 ### Configuration
 Inside firmware/include/config.h is where you can set options such as:
 * Wifi Name
