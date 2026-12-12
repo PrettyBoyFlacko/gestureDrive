@@ -40,4 +40,4 @@ Upload the STL files into your printer.
 
 ### Hardware
 BOM.csv has all the parts needed to build the example car. The schematic below provides a rough view of how parts are connected.
-<img src="hardware/gesture-drive-schem.png" alt="High level schematic" width="700" />
+<img src="hardware/circuit.png" alt="High level schematic" width="700" />
