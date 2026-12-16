@@ -22,7 +22,7 @@
 #define MOTOR_PWM_CH_B 5
 #define PWM_MAX 255
 #define PWM_REVERSE 160
-#define PWM_FORWARd 220
+#define PWM_FORWARD 220
 #define PWM_TURN 160
 #define PWM_DIFF_INSIDE 50 //70
 
